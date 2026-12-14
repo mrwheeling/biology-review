@@ -791,8 +791,334 @@ function renderHome(m){
   m.appendChild(p);if(done.length){$('copyAll').onclick=function(){copyText(allText(),$('copyFb'));};$('printAll').onclick=function(){window.print();};}}
 
 // ---------- unit start (original layout) ----------
+function unitTwoCards(m,u){
+  const sets=[
+  [
+    [
+      "Which marrow produces blood cells?",
+      "Red marrow. Blood cell formation is called hematopoiesis."
+    ],
+    [
+      "What does yellow marrow store?",
+      "Fat, an energy reserve."
+    ],
+    [
+      "Which minerals do bones store in large amounts?",
+      "Calcium and phosphorus."
+    ],
+    [
+      "How do bones help muscles produce movement?",
+      "Bones act as levers that muscles pull across joints."
+    ],
+    [
+      "Which skeleton includes the skull, spine and rib cage?",
+      "Axial skeleton."
+    ],
+    [
+      "Which skeleton includes the limbs and their girdles?",
+      "Appendicular skeleton."
+    ],
+    [
+      "Classify a femur, a carpal, a rib and a vertebra by shape.",
+      "Long, short, flat and irregular, respectively."
+    ],
+    [
+      "What makes the patella a sesamoid bone?",
+      "It develops within a tendon."
+    ],
+    [
+      "What is an osteon?",
+      "A structural unit of compact bone with concentric layers called lamellae around a central canal."
+    ],
+    [
+      "What runs through an osteon’s central canal?",
+      "Blood vessels and nerves."
+    ],
+    [
+      "What forms the lattice of spongy bone?",
+      "Trabeculae. Marrow occupies the spaces between them."
+    ],
+    [
+      "Which cells build bone matrix?",
+      "Osteoblasts."
+    ],
+    [
+      "Which cells break down bone matrix?",
+      "Osteoclasts. This process is called resorption."
+    ],
+    [
+      "Which mature cells maintain bone matrix?",
+      "Osteocytes."
+    ],
+    [
+      "How does intramembranous ossification begin?",
+      "Bone forms directly within connective tissue, as in many skull bones."
+    ],
+    [
+      "What does bone replace in endochondral ossification?",
+      "A cartilage model."
+    ],
+    [
+      "Where does a growing long bone gain length?",
+      "At its epiphyseal plates, also called growth plates."
+    ],
+    [
+      "What is bone remodeling?",
+      "Old bone is resorbed and new bone replaces it."
+    ],
+    [
+      "What are the four main stages of fracture repair?",
+      "Hematoma → soft callus → bony callus → remodeling."
+    ]
+  ],
+  [
+    [
+      "What are the three structural joint classes?",
+      "Fibrous, cartilaginous and synovial."
+    ],
+    [
+      "How much movement does a synarthrosis allow?",
+      "None. A skull suture is an example."
+    ],
+    [
+      "How much movement does an amphiarthrosis allow?",
+      "Slight movement, as between adjacent vertebral bodies."
+    ],
+    [
+      "What is a diarthrosis?",
+      "A freely movable joint. All synovial joints belong to this functional class."
+    ],
+    [
+      "What reduces friction in a synovial joint?",
+      "Smooth articular cartilage and lubricating synovial fluid."
+    ],
+    [
+      "Which joint allows flat surfaces to slide past one another?",
+      "A plane or gliding joint, as between some carpals."
+    ],
+    [
+      "Which joint bends and straightens like a door?",
+      "A hinge joint, such as the elbow’s humeroulnar joint."
+    ],
+    [
+      "Which joint allows rotation around a single axis?",
+      "A pivot joint, such as the joint between the first two cervical vertebrae."
+    ],
+    [
+      "What type of joint connects the radius to the wrist bones?",
+      "A condylar or ellipsoid joint. It permits movement in two planes."
+    ],
+    [
+      "Which joint at the base of the thumb helps you oppose it to your fingers?",
+      "A saddle joint."
+    ],
+    [
+      "What type of joint allows the hip to move in many directions and rotate?",
+      "A ball-and-socket joint."
+    ],
+    [
+      "What movement decreases the angle at your elbow?",
+      "Flexion."
+    ],
+    [
+      "What movement straightens a bent knee?",
+      "Extension."
+    ],
+    [
+      "What movement raises your arm sideways away from your body?",
+      "Abduction."
+    ],
+    [
+      "What movement brings your raised arm back toward your side?",
+      "Adduction."
+    ],
+    [
+      "With your elbow bent at 90°, what turns your palm up?",
+      "Supination."
+    ],
+    [
+      "With your elbow bent at 90°, what turns your palm down?",
+      "Pronation."
+    ],
+    [
+      "What movement traces a circle with your hand while your straight arm sweeps out a cone?",
+      "Circumduction."
+    ],
+    [
+      "What movement turns a bone around its long axis?",
+      "Rotation."
+    ],
+    [
+      "What movements raise and then lower your shoulders in a shrug?",
+      "Elevation, then depression."
+    ],
+    [
+      "What pulls the top of your foot toward your shin?",
+      "Dorsiflexion."
+    ],
+    [
+      "What ankle movement points your toes downward?",
+      "Plantar flexion."
+    ],
+    [
+      "Which movements tilt the sole inward and outward?",
+      "Inversion tilts it inward. Eversion tilts it outward."
+    ]
+  ],
+  [
+    [
+      "Order muscle, fiber, sarcomere, fascicle and myofibril from largest to smallest.",
+      "Muscle → fascicle → muscle fiber → myofibril → sarcomere."
+    ],
+    [
+      "What is a fascicle?",
+      "A bundle of muscle fibers."
+    ],
+    [
+      "What is a skeletal muscle fiber?",
+      "One long, multinucleated muscle cell."
+    ],
+    [
+      "Which connective tissue wraps the entire muscle?",
+      "Epimysium."
+    ],
+    [
+      "Which connective tissue wraps a fascicle?",
+      "Perimysium."
+    ],
+    [
+      "Which connective tissue surrounds one muscle fiber?",
+      "Endomysium."
+    ],
+    [
+      "What is the repeating contractile unit between two Z discs?",
+      "A sarcomere."
+    ],
+    [
+      "Which protein makes up most of the thin filament?",
+      "Actin."
+    ],
+    [
+      "Which protein forms the thick filament?",
+      "Myosin."
+    ],
+    [
+      "What changes as a sarcomere shortens?",
+      "Thin filaments slide past thick filaments. The Z discs move closer while filament lengths stay the same."
+    ],
+    [
+      "Where does a motor neuron signal a skeletal muscle fiber?",
+      "At the neuromuscular junction."
+    ],
+    [
+      "What neurotransmitter does a motor neuron release at the neuromuscular junction?",
+      "Acetylcholine (ACh)."
+    ],
+    [
+      "What is a motor unit?",
+      "One motor neuron and all the muscle fibers it controls."
+    ],
+    [
+      "How does recruiting more motor units affect force?",
+      "More fibers contract, increasing total force."
+    ],
+    [
+      "What is the prime mover for an action called?",
+      "The agonist."
+    ],
+    [
+      "Which muscle role opposes the prime mover?",
+      "Antagonist. The triceps opposes elbow flexion."
+    ],
+    [
+      "Which muscle role assists the prime mover?",
+      "Synergist."
+    ],
+    [
+      "What does a fixator do?",
+      "It stabilizes a bone so another muscle can act efficiently."
+    ],
+    [
+      "How do origin and insertion differ?",
+      "The origin is usually the less movable attachment. The insertion usually moves toward it."
+    ],
+    [
+      "In a biceps curl, what acts as the fulcrum, effort and load?",
+      "The elbow is the fulcrum, the biceps supplies effort and the forearm plus the weight form the load."
+    ],
+    [
+      "Why is a biceps curl a third-class lever?",
+      "The effort is applied between the fulcrum and the load."
+    ]
+  ]
+];
+  const box=document.createElement('section');
+  box.className='panel';
+  box.innerHTML='<button class="btn" id="fcOpen" aria-expanded="false" aria-controls="fcArea">Flashcards · 63 cards</button><div hidden id="fcArea"><p>Choose a topic. Try answering before you flip each card. This practice is ungraded.</p><div id="fcTopics" style="display:flex;flex-wrap:wrap;gap:8px"></div><div id="fcRound"></div></div>';
+  m.querySelector('h1').after(box);
+  const open=$('fcOpen'),area=$('fcArea'),round=$('fcRound');
+  open.onclick=()=>{
+    area.hidden=!area.hidden;
+    open.setAttribute('aria-expanded',String(!area.hidden));
+    open.textContent=area.hidden?'Flashcards · 63 cards':'Close flashcards';
+  };
+  function button(parent,label,action){
+    const b=document.createElement('button');
+    b.type='button'; b.className='btn small'; b.textContent=label; b.onclick=action;
+    parent.appendChild(b);return b;
+  }
+  function study(title,cards){
+    const deck=cards.slice(), missed=[];
+    for(let i=deck.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [deck[i],deck[j]]=[deck[j],deck[i]];
+    }
+    let index=0;
+    function show(){
+      round.innerHTML='<p class="secmeta" id="fcStatus" tabindex="-1"></p>';
+      const status=$('fcStatus');
+      if(index===deck.length){
+        status.textContent=title+' · Round complete';
+        const result=document.createElement('p');
+        result.textContent='Got it: '+(index-missed.length)+' of '+index+'. '+(missed.length?'Give the tricky ones another try.':'You got every card in this round!');
+        round.appendChild(result);
+        if(missed.length)button(round,'Retry '+missed.length+' missed',()=>study(title,missed));
+        button(round,'Shuffle this round',()=>study(title,deck));
+        status.focus();return;
+      }
+      status.textContent=title+' · '+(index+1)+' of '+deck.length+' · Got it: '+(index-missed.length);
+      const [question,answer]=deck[index];
+      let flipped=false;
+      const card=button(round,'',()=>{
+        flipped=!flipped;
+        paint();
+        controls.hidden=false;
+      });
+      card.style.cssText='display:block;width:100%;min-height:200px;white-space:normal;padding:20px 12px;margin-bottom:12px;color:var(--ink);font:600 1.3rem/1.4 var(--serif);overflow-wrap:anywhere';
+      card.setAttribute('aria-live','polite');
+      function paint(){
+        card.style.background=flipped?'var(--eosin-soft)':'var(--stain-soft)';
+        card.innerHTML='<span class="secmeta" style="display:block;margin-bottom:14px">'+(flipped?'Answer':'Question')+'</span>'+(flipped?answer:question)+'<span style="display:block;margin-top:16px;font:500 14px var(--sans)">Tap to '+(flipped?'see question':'reveal answer')+'</span>';
+      }
+      paint();
+      const controls=document.createElement('div');
+      controls.hidden=true;round.appendChild(controls);
+      button(controls,'Review again',()=>{missed.push(deck[index++]);show();});
+      button(controls,'Got it',()=>{index++;show();}).style.marginLeft='8px';
+      card.focus();
+    }
+    show();
+  }
+  const topics=$('fcTopics');
+  button(topics,'Mix all 63',()=>study('All topics',sets.flat()));
+  sets.forEach((cards,i)=>{
+    const s=u.live[i];
+    button(topics,s.title+' ('+cards.length+')',()=>study(s.code,cards));
+  });
+}
 function renderStart(m){var u=U();
   m.insertAdjacentHTML('beforeend','<p class="secmeta">'+C.short+' · Unit '+u.num+' · '+u.name+'</p><h1>'+u.name+' review</h1><div class="panel"><p>This review reteaches the '+(u.live.length===1?'Unit '+u.num+' standard':u.live.length+' Unit '+u.num+' standards')+' and lets you practice with instant feedback. It takes about <b>'+u.mins+' minutes</b>. Work on your own; you can go back to any page.</p><p>Each standard has a <b>Learn</b> page and a <b>Practice</b> set. Practice gives you 3 tries, a hint, and a worked solution. At the end, a '+(u.live.length*u.per)+'-question <b>Mastery check</b> shows what to review. Have scratch paper and a calculator ready.</p><div class="namebox"><label for="nm2">Your name (optional, only used on your results):</label><input type="text" id="nm2" autocomplete="off"></div>'+(u.note?'<p class="muted">'+u.note+'</p>':'')+'</div>');
+  if(Number(u.num)===2)unitTwoCards(m,u);
   var nm=$('nm2');nm.value=S.name;nm.oninput=function(){S.name=nm.value;};
   var lens=document.createElement('div');lens.className='lens';
   u.live.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='cellcard';b.innerHTML='<b>'+s.title+'</b><span>'+s.code+' · Learn '+(s.mins-5)+' min + Practice 5 min</span><span class="go">Jump to this standard →</span>';b.onclick=function(){go(screens(u).indexOf('learn:'+i));};lens.appendChild(b);});
